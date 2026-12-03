@@ -98,7 +98,6 @@ const servicios = [
       </ul>
     </Contenedor>
   </section>
-
   <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
     <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>Comentarios</h2>
     <Testimonios
@@ -107,19 +106,19 @@ const servicios = [
           texto: "Muy buen trabajo",
           nombre: "Mateo Zambrano",
           detalle: "Quito",
-          foto: "/clientes/cliente-1.jpg",
+          foto: `${import.meta.env.BASE_URL}clientes/cliente-1.jpg`,
         },
         {
           texto: "Excelente trabajo",
           nombre: "Juan Leon",
           detalle: "Guayaquil",
-          foto: "/clientes/cliente-2.jpg",
+          foto: `${import.meta.env.BASE_URL}clientes/cliente-2.jpg`,
         },
         {
           texto: "10 de 10",
           nombre: "Oscar Suasnavas",
           detalle: "Cuenca",
-          foto: "/clientes/cliente-3.jpg",
+          foto: `${import.meta.env.BASE_URL}clientes/cliente-3.jpg`,
         },
       ]}
     />
