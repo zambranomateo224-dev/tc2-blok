@@ -1,0 +1,39 @@
+---
+/*
+  Pie de página de BLOK: tres bloques de color (contacto, dirección, horario)
+  y una franja negra al final. Los datos salen de src/datos/sitio.ts.
+*/
+import Contenedor from "./ui/Contenedor.astro";
+import { sitio } from "../datos/sitio";
+
+const anio = new Date().getFullYear();
+---
+
+<footer id="contacto" class="border-t-[3px] border-borde">
+  <div class="grid md:grid-cols-3">
+    <div class="bg-marca p-8 text-marca-contraste md:p-10">
+      <p class="font-titulos text-3xl uppercase">Escríbenos</p>
+      <a
+        href={`mailto:${sitio.correo}`}
+        class="mt-4 inline-block text-lg font-bold underline underline-offset-4"
+      >
+        {sitio.correo}
+      </a>
+    </div>
+    <div
+      class="border-y-[3px] border-borde bg-superficie p-8 md:border-x-[3px] md:border-y-0 md:p-10"
+    >
+      <p class="font-titulos text-3xl uppercase">Estudio</p>
+      <p class="mt-4 text-lg">Av. Amazonas y Colón<br />Quito, Ecuador</p>
+    </div>
+    <div class="bg-texto-suave p-8 text-marca-contraste md:p-10">
+      <p class="font-titulos text-3xl uppercase">Horario</p>
+      <p class="mt-4 text-lg">Lunes a viernes<br />09:00 a 18:00</p>
+    </div>
+  </div>
+  <div class="border-t-[3px] border-borde bg-texto text-fondo">
+    <Contenedor class="py-4 text-sm font-bold uppercase">
+      <p>© {anio} {sitio.pie}</p>
+    </Contenedor>
+  </div>
+</footer>

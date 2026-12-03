@@ -1,0 +1,140 @@
+---
+/*
+  Página de inicio de BLOK (ruta "/").
+  TC2: agrega aquí 4 gadgets distintos. Sigue el archivo gadgets-codigo.txt:
+    1. Copia el archivo del gadget a src/components/gadgets/
+    2. Su línea IMPORT va aquí arriba, debajo de "import Layout..."
+    3. Su bloque GADGET va abajo, en uno de los lugares marcados con "GADGET"
+       (o donde tenga más sentido). Cambia sus DATOS por los de BLOK.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Testimonios from "../components/gadgets/Testimonios.astro";
+import UbicacionHorario from "../components/gadgets/UbicacionHorario.astro";
+import TextoEscrito from "../components/gadgets/TextoEscrito.astro";
+
+const servicios = [
+  {
+    numero: "01",
+    titulo: "Identidad",
+    texto: "Logos, colores y tipografía que se reconocen de lejos.",
+    fondo: "bg-marca text-marca-contraste",
+  },
+  {
+    numero: "02",
+    titulo: "Señalética",
+    texto: "Rótulos y sistemas para que nadie se pierda.",
+    fondo: "bg-superficie text-texto",
+  },
+  {
+    numero: "03",
+    titulo: "Carteles",
+    texto: "Afiches de un solo golpe de vista.",
+    fondo: "bg-texto-suave text-marca-contraste",
+  },
+];
+---
+
+<Layout title="BLOK · Estudio de diseño en Quito">
+  <!-- GADGET: aquí, arriba de todo, va bien un gadget de portada -->
+  <TextoEscrito frases={["Hola Profe.", "Como esta?.", "Que tenga buen dia."]} />
+
+  <section class="border-b-[3px] border-borde">
+    <div class="grid lg:grid-cols-2">
+      <div class="flex flex-col justify-center gap-6 p-6 sm:p-8 md:p-14">
+        <p class="text-sm font-bold tracking-widest text-texto-suave uppercase">
+          Estudio de diseño · Quito
+        </p>
+        <h1 class="font-titulos text-5xl leading-[0.9] uppercase sm:text-6xl md:text-8xl">
+          Forma.<br />Color.<br /><span class="text-marca">Función.</span>
+        </h1>
+        <p class="max-w-md text-lg">
+          Diseño gráfico directo, sin adornos. Cada bloque tiene una razón de estar.
+        </p>
+        <a
+          href="#contacto"
+          class="w-fit bg-marca px-6 py-3 font-bold text-marca-contraste uppercase shadow-marca transition borde-marca hover:translate-x-1 hover:translate-y-1 hover:shadow-none motion-reduce:transition-none"
+        >
+          Hablemos
+        </a>
+      </div>
+      <div
+        aria-hidden="true"
+        class="grid min-h-[22rem] grid-cols-3 grid-rows-3 gap-[3px] border-t-[3px] border-borde bg-texto lg:border-t-0 lg:border-l-[3px]"
+      >
+        <div class="col-span-2 row-span-2 bg-marca"></div>
+        <div class="bg-fondo"></div>
+        <div class="row-span-2 bg-superficie"></div>
+        <div class="bg-fondo"></div>
+        <div class="bg-texto-suave"></div>
+        <div class="bg-fondo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estudio" class="border-b-[3px] border-borde bg-superficie">
+    <Contenedor class="py-16 md:py-24">
+      <p class="max-w-4xl font-titulos text-3xl leading-tight uppercase md:text-5xl">
+        Creemos que el buen diseño se entiende en tres segundos.
+      </p>
+    </Contenedor>
+  </section>
+
+  <!-- GADGET: aquí -->
+
+  <section id="servicios" class="border-b-[3px] border-borde">
+    <Contenedor class="py-16 md:py-24">
+      <h2 class="font-titulos text-4xl uppercase md:text-6xl">Servicios</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3" data-revelar-cascada>
+        {
+          servicios.map((s) => (
+            <li class:list={["p-6 shadow-marca borde-marca", s.fondo]}>
+              <p class="font-titulos text-5xl">{s.numero}</p>
+              <h3 class="mt-6 text-2xl uppercase">{s.titulo}</h3>
+              <p class="mt-2">{s.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Contenedor>
+  </section>
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>Comentarios</h2>
+    <Testimonios
+      lista={[
+        {
+          texto: "Muy buen trabajo",
+          nombre: "Mateo Zambrano",
+          detalle: "Quito",
+          foto: "/clientes/cliente-1.jpg",
+        },
+        {
+          texto: "Excelente trabajo",
+          nombre: "Juan Leon",
+          detalle: "Guayaquil",
+          foto: "/clientes/cliente-2.jpg",
+        },
+        {
+          texto: "10 de 10",
+          nombre: "Oscar Suasnavas",
+          detalle: "Cuenca",
+          foto: "/clientes/cliente-3.jpg",
+        },
+      ]}
+    />
+  </section>
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>Estamos Ubicados</h2>
+    <UbicacionHorario
+      direccion="Charles Darwin"
+      horario={[
+        { texto: "Lunes a viernes", dias: [1, 2, 3, 4, 5], abre: "07:00", cierra: "16:00" },
+        { texto: "Sábado", dias: [6], abre: "10:00", cierra: "14:00" },
+      ]}
+    />
+  </section>
+  <!-- GADGET: aquí -->
+
+  <!-- GADGET: aquí -->
+</Layout>

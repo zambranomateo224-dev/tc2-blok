@@ -1,0 +1,39 @@
+---
+/*
+  Encabezado de BLOK: logo de cuatro bloques de color, nombre y menú.
+  Los enlaces salen de src/datos/sitio.ts (`menu`). Queda pegado arriba al bajar.
+*/
+import Contenedor from "./ui/Contenedor.astro";
+import { menu, sitio } from "../datos/sitio";
+---
+
+<header class="sticky top-0 z-40 border-b-[3px] border-borde bg-fondo">
+  <Contenedor class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
+    <a href="/" class="flex items-center gap-3" aria-label={`${sitio.nombre}, inicio`}>
+      <span aria-hidden="true" class="grid size-9 grid-cols-2 gap-[3px] bg-texto p-[3px]">
+        <span class="bg-marca"></span>
+        <span class="bg-superficie"></span>
+        <span class="bg-texto-suave"></span>
+        <span class="bg-fondo"></span>
+      </span>
+      <span class="font-titulos text-2xl tracking-tight uppercase">{sitio.nombre}</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="flex flex-wrap gap-2">
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="block bg-fondo px-3 py-1 text-sm font-bold uppercase transition borde-marca hover:bg-superficie motion-reduce:transition-none"
+              >
+                {item.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </Contenedor>
+</header>
