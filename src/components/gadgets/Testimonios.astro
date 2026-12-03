@@ -43,7 +43,9 @@ const { lista } = Astro.props;
         <figcaption class="flex items-center gap-3">
           {t.foto && (
             <img
-              src={t.foto}
+              src={
+                t.foto?.startsWith("/") ? `${import.meta.env.BASE_URL}${t.foto.slice(1)}` : t.foto
+              }
               alt=""
               loading="lazy"
               width="48"
